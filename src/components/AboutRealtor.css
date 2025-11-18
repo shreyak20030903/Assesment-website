@@ -1,0 +1,172 @@
+/* AboutRealtor - centered, larger images, no blue border box */
+.about-realtor{
+  position: relative;
+  padding: 80px 0;
+  overflow: visible;
+  background: #fff;
+}
+
+/* center entire inner content horizontally */
+.about-inner{
+  display: flex;
+  align-items: center;
+  justify-content: center; /* center horizontally now */
+  gap: 48px;
+  flex-wrap: wrap;
+}
+
+/* Left text - narrower so visual center aligns with circles */
+.about-left{
+  flex: 0 1 480px; /* fixed-ish width so it doesn't stretch */
+  text-align: left;
+}
+.eyebrow{
+  color: #1e73d6;
+  font-weight: 700;
+  margin: 0 0 8px;
+  letter-spacing: 0.2px;
+  font-size: 25px;
+}
+.headline{
+  font-size: 34px;   /* increased size */
+  color: #0b2545;
+  margin: 0 0 14px;
+  line-height: 1.05;
+  font-weight: 700;
+}
+.lead{
+  color: #6b7280;
+  line-height: 1.7;
+  margin-top: 8px;
+}
+
+/* Right: circular image cluster container */
+.about-right{
+  flex: 0 1 520px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  position: relative;
+  min-height: 380px;
+}
+
+/* circle-grid: a square area centered in about-right */
+.circle-grid{
+  position: relative;
+  width: 500px;   /* increased so circles have more space */
+  height: 500px;
+  display:block;
+  margin: 0 auto;
+}
+
+/* common circle style */
+.circle{
+  position: absolute;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #fff;
+  display: flex;
+  align-items:center;
+  justify-content:center;
+  /* stronger subtle shadow for depth */
+  box-shadow: 0 14px 36px rgba(11,37,69,0.09);
+  /* remove colored thick border; use thin subtle white ring to separate from bg */
+  border: 6px solid rgba(255,255,255,0.9);
+}
+
+/* BIG CIRCLE */
+.circle-large{
+  width: 300px;
+  height: 300px;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+.circle-large img{ width:100%; height:100%; object-fit:cover; display:block; }
+
+/* SMALL CIRCLES (reduced offsets to stop overlap) */
+.circle-small{
+  width: 130px;
+  height: 130px;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+
+
+/* top small circle: shifted up-right from center (symmetric) */
+.circle-small.top{
+  transform: translate(-50%, -50%) translate(150px, -100px);
+}
+
+/* bottom small circle: mirrored down-right from center */
+.circle-small.bottom{
+  transform: translate(-50%, -50%) translate(150px, 100px);
+}
+
+.circle-small img{ width:100%; height:100%; object-fit:cover; display:block; }
+
+/* decorative shapes (absolute images) - adjust to align with new sizes */
+.shape{ position:absolute; pointer-events:none; user-select:none; }
+
+/* center the ring behind the circle-grid precisely */
+.shape.ring{
+  /* place ring so it envelopes the circle-grid centered with about-right */
+  right: calc(16% - 10px);
+  top: calc(6% - 40px);
+  width: 760px;   /* larger to match bigger circles */
+  opacity: 0.10;
+  z-index: 0;
+}
+
+/* position small colored dots relative to center */
+.shape.dot-blue{
+  right: 52%;
+  top: -2%;
+  width: 22px;
+  z-index:3;
+}
+.shape.dot-orange{
+  right: 48%;
+  top: 36%;
+  width: 14px;
+  z-index:3;
+}
+
+/* dotted rectangle texture - keep it subtle and further left */
+.shape.rect-dots{
+  left: 4%;
+  bottom: 6%;
+  width:180px;
+  opacity: 0.12;
+  z-index:1;
+}
+
+/* ensure the heading visually centers with the circles on medium screens:
+   shift text center on narrow screens for better composition */
+@media (max-width: 1100px){
+  .about-inner { gap: 28px; }
+  .about-left { flex: 0 1 420px; }
+  .about-right{ flex: 0 1 480px; min-height: 360px; }
+  .circle-grid{ width: 460px; height: 460px; }
+  .circle-large{ width: 300px; height: 300px; }
+  .circle-small{ width: 130px; height: 130px; }
+  .circle-small.top{ transform: translate(-50%, -50%) translate(140px, -100px); }
+  .circle-small.bottom{ transform: translate(-50%, -50%) translate(140px, 100px); }
+  .shape.ring{ width: 680px; top: calc(7% - 20px); }
+}
+
+/* Mobile adjustments */
+@media (max-width: 768px){
+  .about-inner { flex-direction: column; text-align: center; }
+  .about-left{ order:2; max-width: 100%; margin-top: 18px; }
+  .about-right{ order:1; margin-bottom: 12px; min-height: 320px; }
+  .circle-grid{ width: 320px; height: 320px; }
+  .circle-large{ width: 220px; height: 220px; }
+  .circle-small{ width: 96px; height: 96px; }
+  .circle-small.top{ transform: translate(-50%, -50%) translate(100px, -72px); }
+  .circle-small.bottom{ transform: translate(-50%, -50%) translate(100px, 72px); }
+  .shape.ring{ display:none; }
+  .shape.rect-dots{ display:none; }
+  .headline{ font-size: 26px; }
+}
